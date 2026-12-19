@@ -10,6 +10,11 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { MotionConfig } from "framer-motion";
+import { Toaster } from "sonner";
+import { StoreProvider } from "@/components/jewel/store";
+import { Layout } from "@/components/jewel/layout";
+
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -81,21 +86,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "JewelFlow — Everyday. Extraordinary." },
+      { name: "description", content: "Thoughtfully curated imitation jewellery for everyday elegance." },
+      { name: "author", content: "JewelFlow" },
+      { property: "og:title", content: "JewelFlow — Everyday. Extraordinary." },
+      { property: "og:description", content: "Thoughtfully curated imitation jewellery for everyday elegance." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;450;500;550;600;700&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -124,7 +130,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <MotionConfig reducedMotion="user"><StoreProvider><Layout><Outlet /></Layout><Toaster position="bottom-left" richColors /></StoreProvider></MotionConfig>
     </QueryClientProvider>
   );
 }

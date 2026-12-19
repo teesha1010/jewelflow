@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## JewelFlow architecture
+- Use TanStack Start file routes with shared layouts in the root; this is the supported app framework.
+- Keep mock catalogue data in src/data, client-safe service adapters in src/services, and reusable shopping UI/state in src/components/jewel so Spring Boot integration can replace the adapters later.
+- This is a frontend-only demo: customer sessions and checkout are simulated, not real authentication or payment integrations.
