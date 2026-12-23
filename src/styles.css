@@ -41,6 +41,18 @@
   --accent: oklch(0.907 0.023 100);
   --muted-foreground: oklch(0.56 0.018 80);
   --gold: oklch(0.735 0.079 80);
+  --gold-deep: oklch(0.49 0.077 77);
+  --gold-light: oklch(0.91 0.052 85);
+  --gold-wash: oklch(0.954 0.027 85);
+  --gold-gradient: linear-gradient(115deg, var(--gold-deep), var(--gold), var(--gold-deep));
+  --gold-surface: linear-gradient(
+    120deg,
+    var(--gold-wash),
+    var(--secondary) 55%,
+    var(--gold-light)
+  );
+  --shadow-gold: 0 12px 35px color-mix(in oklab, var(--gold-deep) 15%, transparent);
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
   --sage: oklch(0.755 0.033 130);
   --border: oklch(0.868 0.023 81);
   --destructive: oklch(0.52 0.13 30);
@@ -134,23 +146,56 @@ em {
   display: block;
 }
 .button {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 24px;
-  background: var(--primary);
+  background: var(--gold-gradient);
   color: var(--primary-foreground);
   padding: 16px 23px;
   min-height: 48px;
-  border: 1px solid var(--primary);
+  border: 1px solid var(--gold-deep);
   font-size: 11px;
   letter-spacing: 0.3px;
   border-radius: 2px;
-  transition: all 0.25s;
+  transition:
+    transform 0.4s var(--ease-luxe),
+    box-shadow 0.4s,
+    border-color 0.4s;
+}
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    color-mix(in oklab, var(--primary-foreground) 28%, transparent) 50%,
+    transparent 75%
+  );
+  transform: translateX(-140%) skewX(-15deg);
+  transition: transform 0.75s var(--ease-luxe);
+  pointer-events: none;
+}
+.button:hover::before,
+.button:focus-visible::before {
+  transform: translateX(140%) skewX(-15deg);
+}
+.button svg {
+  transition: transform 0.4s var(--ease-luxe);
+  flex-shrink: 0;
+}
+.button:hover svg {
+  transform: translateX(4px);
+}
+.button:active {
+  transform: translateY(0) scale(0.97);
 }
 .button:hover {
-  background: var(--charcoal);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-3px);
 }
 .button.outline {
   background: transparent;
@@ -336,6 +381,8 @@ em {
   margin: 0 auto;
 }
 .hero-copy {
+  background:
+    radial-gradient(ellipse at 10% 90%, var(--gold-light), transparent 65%), var(--background);
   position: relative;
   display: flex;
   align-items: center;
@@ -359,7 +406,7 @@ em {
   margin: 26px 0 22px;
 }
 .hero h1 em {
-  color: var(--gold);
+  color: var(--gold-deep);
 }
 .hero-copy p {
   font-size: 11px;
@@ -490,7 +537,7 @@ em {
   display: flex;
   align-items: center;
   justify-content: space-around;
-  background: var(--secondary);
+  background: var(--gold-surface);
   height: 52px;
   border-bottom: 1px solid var(--border);
   font-size: 8px;
@@ -565,6 +612,218 @@ em {
 .categories-section {
   padding-top: 56px;
   padding-bottom: 57px;
+}
+.discovery-section {
+  padding: 38px 4.7% 0;
+  max-width: 1600px;
+  margin: auto;
+}
+.discovery-panel {
+  position: relative;
+  padding: 34px 40px;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  background: var(--gold-surface);
+  box-shadow: var(--shadow-gold);
+}
+.discovery-heading {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  margin-bottom: 25px;
+}
+.discovery-symbol {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold-deep);
+  flex-shrink: 0;
+}
+.discovery-heading .eyebrow {
+  color: var(--gold-deep);
+  font-size: 8px;
+}
+.discovery-heading h2 {
+  font-size: 38px;
+  margin: 5px 0;
+}
+.discovery-heading h2 em {
+  color: var(--gold-deep);
+}
+.discovery-heading p {
+  font-size: 11px;
+}
+.discovery-note {
+  margin-left: auto;
+  font-size: 8px;
+  line-height: 2;
+  letter-spacing: 2px;
+  text-align: right;
+  color: var(--gold-deep);
+}
+.discovery-search {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 8px 8px 8px 22px;
+  transition:
+    box-shadow 0.35s,
+    border-color 0.35s;
+}
+.discovery-search:focus-within {
+  border-color: var(--gold-deep);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--gold) 18%, transparent);
+}
+.discovery-search > svg {
+  color: var(--gold-deep);
+}
+.discovery-search input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 13px;
+  min-height: 48px;
+  outline: none;
+}
+.discovery-search input::placeholder {
+  color: var(--muted-foreground);
+}
+.discovery-search .button {
+  border-radius: 5px;
+  min-height: 50px;
+}
+.discovery-suggestions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 10px;
+}
+.discovery-suggestions > span {
+  margin-right: 4px;
+}
+.discovery-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding: 8px 13px;
+  border: 1px solid color-mix(in oklab, var(--gold-deep) 30%, transparent);
+  border-radius: 30px;
+  background: color-mix(in oklab, var(--card) 50%, transparent);
+  transition:
+    transform 0.35s var(--ease-luxe),
+    background 0.35s,
+    box-shadow 0.35s;
+}
+.discovery-chip:hover {
+  transform: translateY(-3px);
+  background: var(--card);
+  box-shadow: var(--shadow-gold);
+}
+.text-link {
+  transition:
+    gap 0.4s var(--ease-luxe),
+    color 0.3s;
+}
+.text-link:hover {
+  color: var(--gold-deep);
+}
+.icon-button:hover {
+  transform: translateY(-2px);
+}
+.category-card > div {
+  border: 1px solid var(--gold);
+  transition:
+    box-shadow 0.45s,
+    transform 0.45s var(--ease-luxe);
+}
+.category-card:hover > div {
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-5px);
+}
+.category-card h3 svg {
+  color: var(--gold-deep);
+  transition: transform 0.4s;
+}
+.category-card:hover h3 svg {
+  transform: translate(3px, -3px);
+}
+.product-picture {
+  border: 1px solid color-mix(in oklab, var(--gold) 60%, transparent);
+  transition:
+    box-shadow 0.45s,
+    border-color 0.45s;
+}
+.product-card:hover .product-picture {
+  box-shadow: var(--shadow-gold);
+  border-color: var(--gold);
+}
+.product-name {
+  transition: color 0.3s;
+}
+.product-name:hover {
+  color: var(--gold-deep);
+}
+.wish-button:hover {
+  background: var(--gold-light);
+}
+.page-heading {
+  background: var(--gold-surface);
+}
+.newsletter-section {
+  background: var(--gold-wash);
+  border-top: 1px solid var(--gold);
+}
+@media (max-width: 700px) {
+  .discovery-section {
+    padding-top: 24px;
+  }
+  .discovery-panel {
+    padding: 24px 19px;
+  }
+  .discovery-heading {
+    gap: 12px;
+  }
+  .discovery-heading h2 {
+    font-size: 30px;
+  }
+  .discovery-symbol {
+    width: 40px;
+    height: 40px;
+  }
+  .discovery-note {
+    display: none;
+  }
+  .discovery-search {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+  .discovery-search .button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .discovery-search input {
+    font-size: 12px;
+    min-height: 40px;
+  }
+  .discovery-suggestions {
+    gap: 7px;
+  }
+  .discovery-chip {
+    padding: 8px 10px;
+    gap: 8px;
+  }
 }
 .arrivals-section {
   padding-top: 37px;
@@ -675,7 +934,7 @@ em {
 .editorial-section {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
-  background: var(--secondary);
+  background: var(--gold-surface);
   margin-top: 10px;
 }
 .editorial-image {
@@ -761,7 +1020,7 @@ em {
   position: relative;
   padding: 56px 6%;
   text-align: center;
-  background: var(--accent);
+  background: var(--gold-surface);
   overflow: hidden;
 }
 .promotion h2 {
@@ -833,7 +1092,7 @@ em {
 }
 .newsletter-section {
   text-align: center;
-  background: var(--secondary);
+  background: var(--gold-wash);
   padding: 52px 20px 49px;
 }
 .newsletter-section h2 {
@@ -2746,5 +3005,19 @@ em {
   }
   .hero-visual > img {
     transform: none !important;
+  }
+  .button:hover,
+  .button:active,
+  .button:hover svg,
+  .category-card:hover > div,
+  .category-card:hover img,
+  .category-card:hover h3 svg,
+  .product-card:hover .product-picture img,
+  .discovery-chip:hover,
+  .icon-button:hover {
+    transform: none !important;
+  }
+  .button::before {
+    display: none;
   }
 }

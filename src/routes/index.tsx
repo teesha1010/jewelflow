@@ -1,5 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  Sparkles,
+} from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
 import { images, categories } from "@/data/products";
@@ -18,6 +25,8 @@ export const Route = createFileRoute("/")({
 });
 function Home() {
   const s = useStore();
+  const navigate = Route.useNavigate();
+  const [search, setSearch] = useState("");
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [0, 65]);
@@ -124,6 +133,63 @@ function Home() {
         <i>✧</i>
         <span>MADE FOR YOUR MOMENTS</span>
       </div>
+      <section className="discovery-section" aria-labelledby="discovery-title">
+        <motion.div
+          className="discovery-panel"
+          initial={{ y: 12 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="discovery-heading">
+            <span className="discovery-symbol" aria-hidden="true">
+              <Sparkles size={25} strokeWidth={1.2} />
+            </span>
+            <div>
+              <span className="eyebrow">YOUR NEXT LITTLE OBSESSION</span>
+              <h2 id="discovery-title">
+                Find your <em>golden moment.</em>
+              </h2>
+              <p>A favourite waiting to be found. What speaks to you?</p>
+            </div>
+            <span className="discovery-note">
+              CURATED WITH LOVE
+              <br />
+              WORN YOUR WAY
+            </span>
+          </div>
+          <form
+            role="search"
+            aria-label="Find jewellery"
+            className="discovery-search"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void navigate({ to: "/shop", search: search.trim() ? { q: search.trim() } : {} });
+            }}
+          >
+            <Search size={22} strokeWidth={1.5} aria-hidden="true" />
+            <input
+              type="search"
+              aria-label="Search jewellery"
+              placeholder="Try pearl earrings, gold rings, necklaces…"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+            <button type="submit" className="button">
+              Find my favourite <ArrowRight size={17} />
+            </button>
+          </form>
+          <div className="discovery-suggestions">
+            <span>Or explore</span>
+            {["Earrings", "Necklaces", "Rings", "Jewellery Sets"].map((category) => (
+              <Link key={category} to="/shop" search={{ category }} className="discovery-chip">
+                {category}
+                <ArrowUpRight size={12} />
+              </Link>
+            ))}
+          </div>
+        </motion.div>
+      </section>
       <section className="section categories-section">
         <Reveal>
           <SectionTitle
