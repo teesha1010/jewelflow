@@ -26,20 +26,20 @@
   --color-sage: var(--sage);
   --font-sans: "DM Sans", sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --radius-xl: 8px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
 }
 :root {
-  --background: oklch(0.969 0.009 85);
+  --background: oklch(0.958 0.021 85);
   --foreground: oklch(0.402 0.028 125);
   --primary: oklch(0.402 0.028 125);
   --primary-foreground: oklch(0.98 0.006 85);
   --card: oklch(0.993 0.004 85);
   --secondary: oklch(0.932 0.019 82);
   --accent: oklch(0.907 0.023 100);
-  --muted-foreground: oklch(0.56 0.018 80);
+  --muted-foreground: oklch(0.49 0.023 80);
   --gold: oklch(0.735 0.079 80);
   --gold-deep: oklch(0.49 0.077 77);
   --gold-light: oklch(0.91 0.052 85);
@@ -57,7 +57,7 @@
   --border: oklch(0.868 0.023 81);
   --destructive: oklch(0.52 0.13 30);
   --charcoal: oklch(0.279 0.008 95);
-  --radius: 4px;
+  --radius: 16px;
   --shadow-soft: 0 8px 40px oklch(0.3 0.02 80 / 0.07);
 }
 * {
@@ -69,7 +69,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: "DM Sans", sans-serif;
-  font-size: 13px;
+  font-size: 15px;
   -webkit-font-smoothing: antialiased;
 }
 button,
@@ -139,7 +139,7 @@ em {
   outline-offset: 4px;
 }
 .eyebrow {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 550;
   letter-spacing: 2.2px;
   line-height: 1.8;
@@ -157,9 +157,10 @@ em {
   padding: 16px 23px;
   min-height: 48px;
   border: 1px solid var(--gold-deep);
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 0.3px;
-  border-radius: 2px;
+  border-radius: 999px;
+  font-weight: 500;
   transition:
     transform 0.4s var(--ease-luxe),
     box-shadow 0.4s,
@@ -206,7 +207,7 @@ em {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  font-size: 11px;
+  font-size: 14px;
   padding: 8px 0;
   border-bottom: 1px solid var(--gold);
   white-space: nowrap;
@@ -235,7 +236,7 @@ em {
   justify-content: space-between;
   align-items: center;
   padding: 0 4.7%;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.5px;
 }
 .announcement-center {
@@ -282,7 +283,7 @@ em {
 .brand i {
   display: block;
   font-family: "DM Sans", sans-serif;
-  font-size: 6px;
+  font-size: 10px;
   font-style: normal;
   letter-spacing: 2.15px;
   margin-top: 8px;
@@ -293,7 +294,7 @@ em {
   gap: 27px;
   align-items: center;
   margin-left: 24px;
-  font-size: 10px;
+  font-size: 13px;
 }
 .desktop-nav > a {
   position: relative;
@@ -322,7 +323,7 @@ em {
   position: absolute;
   right: -2px;
   top: 0;
-  font-size: 8px;
+  font-size: 11px;
   background: var(--gold);
   color: var(--primary-foreground);
   border-radius: 50%;
@@ -344,7 +345,7 @@ em {
   border: 0;
   background: none;
   padding: 12px 0;
-  font-size: 10px;
+  font-size: 13px;
 }
 .category-dropdown {
   position: absolute;
@@ -392,7 +393,7 @@ em {
   display: flex;
   gap: 10px;
   align-items: center;
-  font-size: 8px;
+  font-size: 11px;
 }
 .tiny-line {
   width: 23px;
@@ -409,7 +410,7 @@ em {
   color: var(--gold-deep);
 }
 .hero-copy p {
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.9;
   color: var(--muted-foreground);
 }
@@ -420,12 +421,12 @@ em {
   margin-top: 31px;
 }
 .hero-actions .button {
-  font-size: 10px;
+  font-size: 13px;
   gap: 22px;
   padding: 16px 20px;
 }
 .hero-actions .text-link {
-  font-size: 9px;
+  font-size: 12px;
   gap: 8px;
 }
 .hero-proof {
@@ -454,7 +455,7 @@ em {
 }
 .hero-proof > div > span:last-child {
   display: block;
-  font-size: 8px;
+  font-size: 11px;
   margin-top: 4px;
   color: var(--muted-foreground);
 }
@@ -470,7 +471,7 @@ em {
 .hero-caption {
   position: absolute;
   bottom: 26px;
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: 2px;
   color: var(--muted-foreground);
 }
@@ -495,7 +496,7 @@ em {
   display: flex;
   justify-content: space-between;
   color: var(--primary-foreground);
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: 1.8px;
 }
 .hero-product {
@@ -529,7 +530,7 @@ em {
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: 1px;
   transform: rotate(12deg);
 }
@@ -540,7 +541,7 @@ em {
   background: var(--gold-surface);
   height: 52px;
   border-bottom: 1px solid var(--border);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 1.7px;
   overflow: hidden;
   white-space: nowrap;
@@ -570,12 +571,12 @@ em {
   margin-top: 9px;
 }
 .section-title p {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted-foreground);
   margin-top: 11px;
 }
 .section-title .text-link {
-  font-size: 10px;
+  font-size: 13px;
   margin-bottom: 6px;
 }
 .category-grid {
@@ -591,10 +592,10 @@ em {
 }
 .category-card img {
   height: 100%;
-  transition: transform 0.7s;
+  transition: scale 0.8s var(--ease-luxe);
 }
 .category-card:hover img {
-  transform: scale(1.06);
+  scale: 1.06;
 }
 .category-card h3 {
   display: flex;
@@ -604,7 +605,7 @@ em {
   margin-top: 15px;
 }
 .category-card > span {
-  font-size: 8px;
+  font-size: 11px;
   color: var(--muted-foreground);
   display: block;
   margin-top: 5px;
@@ -620,16 +621,25 @@ em {
 }
 .discovery-panel {
   position: relative;
-  padding: 34px 40px;
+  padding: 42px clamp(22px, 5vw, 70px);
   border: 1px solid var(--gold);
-  border-radius: 14px;
-  background: var(--gold-surface);
+  border-radius: 32px;
+  color: var(--primary-foreground);
+  background:
+    radial-gradient(
+      ellipse at top right,
+      color-mix(in oklab, var(--gold) 28%, transparent),
+      transparent 65%
+    ),
+    var(--primary);
   box-shadow: var(--shadow-gold);
 }
 .discovery-heading {
   display: flex;
+  flex-direction: column;
+  text-align: center;
   align-items: center;
-  gap: 19px;
+  gap: 14px;
   margin-bottom: 25px;
 }
 .discovery-symbol {
@@ -639,30 +649,33 @@ em {
   height: 56px;
   border: 1px solid var(--gold);
   border-radius: 50%;
-  color: var(--gold-deep);
+  color: var(--gold-light);
   flex-shrink: 0;
 }
 .discovery-heading .eyebrow {
-  color: var(--gold-deep);
-  font-size: 8px;
+  color: var(--gold-light);
+  font-size: 11px;
 }
 .discovery-heading h2 {
-  font-size: 38px;
+  font-size: clamp(34px, 4vw, 50px);
   margin: 5px 0;
 }
 .discovery-heading h2 em {
-  color: var(--gold-deep);
+  color: var(--gold-light);
 }
 .discovery-heading p {
-  font-size: 11px;
+  font-size: 14px;
 }
 .discovery-note {
+  position: absolute;
+  top: 35px;
+  right: 35px;
   margin-left: auto;
-  font-size: 8px;
+  font-size: 11px;
   line-height: 2;
   letter-spacing: 2px;
   text-align: right;
-  color: var(--gold-deep);
+  color: var(--gold-light);
 }
 .discovery-search {
   display: grid;
@@ -671,8 +684,8 @@ em {
   gap: 18px;
   background: var(--card);
   border: 1px solid var(--gold);
-  border-radius: 8px;
-  padding: 8px 8px 8px 22px;
+  border-radius: 999px;
+  padding: 8px 8px 8px 24px;
   transition:
     box-shadow 0.35s,
     border-color 0.35s;
@@ -690,7 +703,7 @@ em {
   border: 0;
   background: transparent;
   color: var(--foreground);
-  font-size: 13px;
+  font-size: 15px;
   min-height: 48px;
   outline: none;
 }
@@ -698,16 +711,17 @@ em {
   color: var(--muted-foreground);
 }
 .discovery-search .button {
-  border-radius: 5px;
-  min-height: 50px;
+  border-radius: 999px;
+  min-height: 54px;
 }
 .discovery-suggestions {
   display: flex;
+  justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 18px;
-  font-size: 10px;
+  font-size: 13px;
 }
 .discovery-suggestions > span {
   margin-right: 4px;
@@ -719,7 +733,7 @@ em {
   padding: 8px 13px;
   border: 1px solid color-mix(in oklab, var(--gold-deep) 30%, transparent);
   border-radius: 30px;
-  background: color-mix(in oklab, var(--card) 50%, transparent);
+  background: color-mix(in oklab, var(--primary-foreground) 8%, transparent);
   transition:
     transform 0.35s var(--ease-luxe),
     background 0.35s,
@@ -727,7 +741,8 @@ em {
 }
 .discovery-chip:hover {
   transform: translateY(-3px);
-  background: var(--card);
+  color: var(--foreground);
+  background: var(--gold-light);
   box-shadow: var(--shadow-gold);
 }
 .text-link {
@@ -814,7 +829,7 @@ em {
     width: 100%;
   }
   .discovery-search input {
-    font-size: 12px;
+    font-size: 14px;
     min-height: 40px;
   }
   .discovery-suggestions {
@@ -839,7 +854,7 @@ em {
   overflow: hidden;
   background: var(--secondary);
   aspect-ratio: 1/1.16;
-  border-radius: 2px;
+  border-radius: 16px;
 }
 .product-picture > a {
   display: block;
@@ -848,10 +863,10 @@ em {
 }
 .product-picture img {
   height: 100%;
-  transition: transform 0.7s;
+  transition: scale 0.8s var(--ease-luxe);
 }
 .product-card:hover .product-picture img {
-  transform: scale(1.055);
+  scale: 1.055;
 }
 .product-badge {
   position: absolute;
@@ -859,7 +874,7 @@ em {
   left: 13px;
   padding: 5px 8px;
   background: var(--background);
-  font-size: 7px;
+  font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -894,7 +909,7 @@ em {
   background: color-mix(in oklab, var(--background) 93%, transparent);
   border: 0;
   padding: 10px;
-  font-size: 9px;
+  font-size: 12px;
   transform: translateY(60px);
   transition: transform 0.3s;
 }
@@ -907,7 +922,7 @@ em {
   color: var(--primary-foreground);
 }
 .product-category {
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: 1.4px;
   text-transform: uppercase;
   color: var(--muted-foreground);
@@ -922,11 +937,11 @@ em {
 .price {
   display: block;
   margin-top: 9px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
 }
 .price del {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted-foreground);
   margin-left: 9px;
   font-weight: 400;
@@ -949,7 +964,7 @@ em {
   position: absolute;
   bottom: 23px;
   left: 30px;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 2px;
 }
 .editorial-copy {
@@ -967,12 +982,12 @@ em {
   color: var(--gold);
 }
 .editorial-copy p {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted-foreground);
   margin-bottom: 27px;
 }
 .editorial-footnote {
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: 2px;
   margin-top: 36px;
   color: var(--muted-foreground);
@@ -996,7 +1011,7 @@ em {
   margin: 19px 0 23px;
 }
 .story-copy p {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted-foreground);
   margin-bottom: 14px;
 }
@@ -1012,7 +1027,7 @@ em {
 }
 .story-image > span {
   display: block;
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: 2px;
   padding-top: 15px;
 }
@@ -1028,7 +1043,7 @@ em {
   margin: 12px 0 15px;
 }
 .promotion p {
-  font-size: 11px;
+  font-size: 14px;
   margin-bottom: 25px;
 }
 .promo-flower {
@@ -1056,7 +1071,7 @@ em {
   margin: 20px auto;
 }
 .testimonial-section p {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 500;
 }
 .testimonial-section p span {
@@ -1100,7 +1115,7 @@ em {
   margin: 12px 0;
 }
 .newsletter-section > p {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted-foreground);
 }
 .newsletter-form {
@@ -1115,7 +1130,7 @@ em {
   border: none;
   flex: 1;
   min-width: 0;
-  font-size: 10px;
+  font-size: 13px;
   padding: 14px 0;
 }
 .newsletter-form button {
@@ -1124,17 +1139,17 @@ em {
   gap: 20px;
   border: 0;
   background: none;
-  font-size: 10px;
+  font-size: 13px;
 }
 .newsletter-form p {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 10px 0;
-  font-size: 11px;
+  font-size: 14px;
 }
 .newsletter-section > small {
-  font-size: 8px;
+  font-size: 11px;
   color: var(--muted-foreground);
 }
 .service-strip {
@@ -1144,7 +1159,7 @@ em {
   gap: 20px;
   padding: 29px 6%;
   border-bottom: 1px solid var(--border);
-  font-size: 9px;
+  font-size: 12px;
 }
 .service-strip > span {
   display: flex;
@@ -1171,19 +1186,19 @@ em {
   font-size: 35px;
 }
 .footer-main p {
-  font-size: 9px;
+  font-size: 12px;
   opacity: 0.65;
   margin-top: 17px;
 }
 .footer-main h3 {
   font-family: "DM Sans", sans-serif;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 500;
   margin-bottom: 19px;
 }
 .footer-main > div > a:not(.brand) {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   opacity: 0.65;
   margin-bottom: 12px;
 }
@@ -1202,7 +1217,7 @@ em {
   gap: 20px;
   border-top: 1px solid color-mix(in oklab, var(--primary-foreground) 18%, transparent);
   padding: 22px 0;
-  font-size: 7px;
+  font-size: 10px;
   color: color-mix(in oklab, var(--primary-foreground) 55%, transparent);
 }
 .footer-bottom > span:nth-child(2) {
@@ -1239,8 +1254,8 @@ em {
   background: var(--card);
   padding: 13px 14px;
   min-height: 45px;
-  border-radius: 2px;
-  font-size: 12px;
+  border-radius: 16px;
+  font-size: 14px;
 }
 .search-results > a {
   display: flex;
@@ -1261,7 +1276,7 @@ em {
 .search-results small {
   display: block;
   font-family: "DM Sans", sans-serif;
-  font-size: 10px;
+  font-size: 13px;
   margin-top: 6px;
 }
 .cart-drawer {
@@ -1281,7 +1296,7 @@ em {
   gap: 8px;
   background: var(--accent);
   padding: 12px;
-  font-size: 10px;
+  font-size: 13px;
   margin-top: 18px;
 }
 .cart-item {
@@ -1296,7 +1311,7 @@ em {
 }
 .cart-item img {
   height: 115px;
-  border-radius: 2px;
+  border-radius: 16px;
 }
 .cart-item > div {
   flex: 1;
@@ -1310,12 +1325,12 @@ em {
 }
 .cart-item small {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted-foreground);
   margin: 6px 0;
 }
 .cart-item strong {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
   display: block;
 }
@@ -1339,12 +1354,12 @@ em {
 .quantity span {
   width: 28px;
   text-align: center;
-  font-size: 11px;
+  font-size: 14px;
 }
 .summary-lines > div {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 14px;
   padding: 9px 0;
   gap: 10px;
 }
@@ -1364,7 +1379,7 @@ em {
   margin: 14px auto;
 }
 .demo-note {
-  font-size: 9px;
+  font-size: 12px;
   text-align: center;
   color: var(--muted-foreground);
   margin-top: 15px;
@@ -1383,7 +1398,7 @@ em {
   font-size: 37px;
 }
 .empty-state p {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted-foreground);
 }
 .empty-state .button {
@@ -1400,7 +1415,7 @@ em {
   margin: 11px 0;
 }
 .page-heading p {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted-foreground);
 }
 .page-content {
@@ -1409,7 +1424,7 @@ em {
   padding: 0 4.7% 75px;
 }
 .breadcrumbs {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted-foreground);
   display: flex;
   gap: 12px;
@@ -1426,7 +1441,7 @@ em {
 }
 .filter-sidebar h3 {
   font-family: "DM Sans", sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   margin-bottom: 20px;
 }
@@ -1439,7 +1454,7 @@ em {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 11px;
+  font-size: 14px;
   margin: 14px 0;
   cursor: pointer;
 }
@@ -1448,7 +1463,7 @@ em {
 }
 .filter-group > span {
   display: block;
-  font-size: 10px;
+  font-size: 13px;
   margin-top: 15px;
   color: var(--muted-foreground);
 }
@@ -1463,7 +1478,7 @@ em {
 }
 .catalogue-toolbar > span {
   margin-right: auto;
-  font-size: 10px;
+  font-size: 13px;
   white-space: nowrap;
   color: var(--muted-foreground);
 }
@@ -1479,7 +1494,7 @@ em {
   margin-top: 40px;
 }
 .load-more p {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted-foreground);
   margin-bottom: 16px;
 }
@@ -1531,7 +1546,7 @@ em {
   font-size: 14px;
 }
 .product-info > p {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted-foreground);
   margin-top: 22px;
 }
@@ -1539,10 +1554,10 @@ em {
   display: flex;
   gap: 10px;
   align-items: center;
-  font-size: 10px;
+  font-size: 13px;
 }
 .stock-label {
-  font-size: 10px;
+  font-size: 13px;
   margin: 20px 0;
   color: var(--foreground);
 }
@@ -1570,7 +1585,7 @@ em {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 14px;
 }
 .detail-wish .wish-button {
   position: static;
@@ -1595,11 +1610,11 @@ em {
 .info-accordion summary {
   padding: 18px 0;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 0.3px;
 }
 .info-accordion p {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted-foreground);
   padding-bottom: 20px;
   line-height: 1.8;
@@ -1616,7 +1631,7 @@ em {
   margin-bottom: 17px;
 }
 .detail-below p {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted-foreground);
 }
 .cart-page {
@@ -1647,13 +1662,13 @@ em {
   min-width: 0;
   flex: 1;
   background: var(--background);
-  font-size: 11px;
+  font-size: 14px;
 }
 .coupon-form button {
   background: none;
   border: 1px solid var(--border);
   padding: 0 15px;
-  font-size: 10px;
+  font-size: 13px;
 }
 .checkout-layout {
   display: grid;
@@ -1673,7 +1688,7 @@ em {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 10px;
+  font-size: 13px;
 }
 .form-label.full {
   grid-column: 1/-1;
@@ -1688,11 +1703,11 @@ em {
   gap: 12px;
   align-items: center;
   margin-bottom: 12px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .payment-option span small {
   display: block;
-  font-size: 9px;
+  font-size: 12px;
   margin-top: 5px;
   color: var(--muted-foreground);
 }
@@ -1711,7 +1726,7 @@ em {
   font-size: 52px;
 }
 .order-confirmation p {
-  font-size: 12px;
+  font-size: 14px;
   margin: 18px 0 25px;
 }
 .order-confirmation .text-link {
@@ -1733,7 +1748,7 @@ em {
 .account-sidebar a {
   display: block;
   padding: 13px 12px;
-  font-size: 12px;
+  font-size: 14px;
   margin-bottom: 5px;
 }
 .account-sidebar a.active {
@@ -1743,14 +1758,14 @@ em {
   background: none;
   border: 0;
   padding: 13px 12px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .account-panel h2 {
   font-size: 34px;
   margin-bottom: 24px;
 }
 .account-panel p {
-  font-size: 12px;
+  font-size: 14px;
   margin-bottom: 20px;
   color: var(--muted-foreground);
 }
@@ -1777,7 +1792,7 @@ em {
   margin: 20px auto 0;
 }
 .login-card p {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted-foreground);
 }
 .order-card {
@@ -1796,20 +1811,20 @@ em {
 }
 .order-card-header h3 {
   font-family: "DM Sans", sans-serif;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
 }
 .order-card-header small {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted-foreground);
   display: block;
   margin-top: 6px;
 }
 .status-pill {
-  font-size: 9px;
+  font-size: 12px;
   padding: 6px 10px;
   background: var(--accent);
-  border-radius: 3px;
+  border-radius: 999px;
 }
 .order-card-footer {
   display: flex;
@@ -1832,7 +1847,7 @@ em {
   height: 60px;
 }
 .order-mini-items span {
-  font-size: 11px;
+  font-size: 14px;
 }
 .tracker {
   display: flex;
@@ -1843,7 +1858,7 @@ em {
   flex: 1;
   position: relative;
   text-align: center;
-  font-size: 9px;
+  font-size: 12px;
 }
 .tracker-step:before {
   content: "";
@@ -1885,7 +1900,7 @@ em {
   margin: 25px 0 15px;
 }
 .policy-content p {
-  font-size: 12px;
+  font-size: 14px;
   margin-bottom: 15px;
   color: var(--muted-foreground);
 }
@@ -1904,7 +1919,7 @@ em {
   margin: 20px 0;
 }
 .about-hero p {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted-foreground);
   margin-bottom: 18px;
 }
@@ -1926,7 +1941,7 @@ em {
 }
 .admin-sidebar > small {
   display: block;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 2px;
   opacity: 0.6;
   margin-top: 13px;
@@ -1942,8 +1957,8 @@ em {
   align-items: center;
   gap: 12px;
   padding: 13px;
-  font-size: 11px;
-  border-radius: 3px;
+  font-size: 14px;
+  border-radius: 999px;
 }
 .admin-sidebar nav a.active,
 .admin-sidebar nav a:hover {
@@ -1952,7 +1967,7 @@ em {
 .admin-sidebar > .text-link {
   position: absolute;
   bottom: 30px;
-  font-size: 10px;
+  font-size: 13px;
 }
 .admin-main {
   min-width: 0;
@@ -1965,7 +1980,7 @@ em {
   border-bottom: 1px solid var(--border);
   padding-bottom: 20px;
   margin-bottom: 30px;
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted-foreground);
 }
 .admin-heading {
@@ -1979,7 +1994,7 @@ em {
   font-size: 41px;
 }
 .admin-heading p {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted-foreground);
   margin-top: 8px;
 }
@@ -1995,7 +2010,7 @@ em {
   padding: 22px;
 }
 .dashboard-card > span {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted-foreground);
   display: flex;
   justify-content: space-between;
@@ -2008,7 +2023,7 @@ em {
   font-weight: 500;
 }
 .dashboard-card small {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted-foreground);
 }
 .admin-two-columns {
@@ -2038,12 +2053,12 @@ em {
 .admin-table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 11px;
+  font-size: 14px;
   white-space: nowrap;
 }
 .admin-table th {
   text-align: left;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
   background: var(--secondary);
   padding: 15px;
@@ -2064,15 +2079,15 @@ em {
 .table-product small {
   display: block;
   color: var(--muted-foreground);
-  font-size: 8px;
+  font-size: 11px;
   margin-top: 5px;
 }
 .table-action {
   background: none;
   border: 1px solid var(--border);
   padding: 7px 9px;
-  border-radius: 3px;
-  font-size: 9px;
+  border-radius: 999px;
+  font-size: 12px;
   margin-right: 7px;
 }
 .admin-toolbar {
@@ -2096,7 +2111,7 @@ em {
   gap: 12px;
   border-bottom: 1px solid var(--border);
   padding: 15px 0;
-  font-size: 10px;
+  font-size: 13px;
 }
 .admin-alert img {
   width: 44px;
@@ -2183,7 +2198,7 @@ em {
     font-size: 20px;
   }
   .category-card > span {
-    font-size: 7px;
+    font-size: 10px;
   }
   .hero {
     min-height: 600px;
@@ -2257,14 +2272,14 @@ em {
     padding: 40px 8% 65px;
   }
   .hero-copy .eyebrow {
-    font-size: 6px;
+    font-size: 10px;
     letter-spacing: 1.3px;
   }
   .hero-copy p {
-    font-size: 10px;
+    font-size: 13px;
   }
   .hero-actions .button {
-    font-size: 9px;
+    font-size: 12px;
     gap: 12px;
     padding: 13px;
   }
@@ -2275,7 +2290,7 @@ em {
     margin-top: 28px;
   }
   .hero-caption {
-    font-size: 6px;
+    font-size: 10px;
     letter-spacing: 1.3px;
     bottom: 22px;
   }
@@ -2294,13 +2309,13 @@ em {
     height: 65px;
     width: 65px;
     right: 18px;
-    font-size: 6px;
+    font-size: 10px;
     bottom: 120px;
   }
   .brand-ribbon {
     justify-content: start;
     height: 43px;
-    font-size: 7px;
+    font-size: 10px;
     gap: 22px;
   }
   .section {
@@ -2317,7 +2332,7 @@ em {
     aspect-ratio: 1/1;
   }
   .category-card > span {
-    font-size: 8px;
+    font-size: 11px;
   }
   .product-grid {
     gap: 30px 18px;
@@ -2325,7 +2340,7 @@ em {
   }
   .quick-add {
     transform: none;
-    font-size: 9px;
+    font-size: 12px;
     padding: 9px;
   }
   .editorial-copy {
@@ -2346,7 +2361,7 @@ em {
     font-size: 40px;
   }
   .story-copy p {
-    font-size: 10px;
+    font-size: 13px;
   }
   .promotion h2 {
     font-size: 37px;
@@ -2402,7 +2417,7 @@ em {
   .detail-actions .button {
     gap: 10px;
     padding: 12px;
-    font-size: 10px;
+    font-size: 13px;
   }
   .cart-page,
   .checkout-layout {
@@ -2424,7 +2439,7 @@ em {
     font-size: 15px;
   }
   .cart-item small {
-    font-size: 8px;
+    font-size: 11px;
   }
   .account-layout {
     gap: 25px;
@@ -2443,7 +2458,7 @@ em {
     font-size: 28px;
   }
   .admin-sidebar nav a {
-    font-size: 10px;
+    font-size: 13px;
     padding: 11px 6px;
   }
   .dashboard-cards {
@@ -2496,11 +2511,11 @@ em {
     margin: 22px 0 20px;
   }
   .hero-copy .eyebrow {
-    font-size: 7px;
+    font-size: 10px;
     letter-spacing: 1.7px;
   }
   .hero-copy p {
-    font-size: 11px;
+    font-size: 14px;
   }
   .hero-actions {
     gap: 19px;
@@ -2509,10 +2524,10 @@ em {
   }
   .hero-actions .button {
     padding: 14px 17px;
-    font-size: 9px;
+    font-size: 12px;
   }
   .hero-actions .text-link {
-    font-size: 8px;
+    font-size: 11px;
   }
   .hero-proof {
     margin-top: 25px;
@@ -2535,16 +2550,16 @@ em {
   }
   .image-caption {
     top: 20px;
-    font-size: 6px;
+    font-size: 10px;
   }
   .hero-seal {
     width: 70px;
     height: 70px;
-    font-size: 6px;
+    font-size: 10px;
     bottom: 114px;
   }
   .brand-ribbon {
-    font-size: 6px;
+    font-size: 10px;
     height: 42px;
     gap: 18px;
   }
@@ -2562,15 +2577,15 @@ em {
     margin-top: 8px;
   }
   .section-title p {
-    font-size: 9px;
+    font-size: 12px;
     margin-top: 9px;
   }
   .section-title .eyebrow {
-    font-size: 7px;
+    font-size: 10px;
     letter-spacing: 1.5px;
   }
   .section-title .text-link {
-    font-size: 8px;
+    font-size: 11px;
     gap: 6px;
     margin-top: 25px;
   }
@@ -2592,7 +2607,7 @@ em {
     width: 11px;
   }
   .category-card > span {
-    font-size: 6.5px;
+    font-size: 10px;
     margin-top: 3px;
   }
   .arrivals-section {
@@ -2605,19 +2620,19 @@ em {
     font-size: 19px;
   }
   .product-category {
-    font-size: 6px;
+    font-size: 10px;
     margin: 12px 0 4px;
     letter-spacing: 1px;
   }
   .price {
-    font-size: 10px;
+    font-size: 13px;
   }
   .price del {
-    font-size: 8px;
+    font-size: 11px;
     margin-left: 5px;
   }
   .product-badge {
-    font-size: 6px;
+    font-size: 10px;
     top: 10px;
     left: 8px;
     padding: 4px 6px;
@@ -2635,7 +2650,7 @@ em {
     left: 8px;
     right: 8px;
     bottom: 8px;
-    font-size: 8px;
+    font-size: 11px;
   }
   .product-picture {
     aspect-ratio: 1/1.22;
@@ -2653,7 +2668,7 @@ em {
     font-size: 50px;
   }
   .editorial-copy p {
-    font-size: 11px;
+    font-size: 14px;
   }
   .editorial-footnote {
     margin-top: 26px;
@@ -2668,7 +2683,7 @@ em {
     font-size: 44px;
   }
   .story-copy p {
-    font-size: 11px;
+    font-size: 14px;
   }
   .story-image img {
     aspect-ratio: 1/1.02;
@@ -2681,7 +2696,7 @@ em {
     line-height: 1.15;
   }
   .promotion p {
-    font-size: 10px;
+    font-size: 13px;
   }
   .promo-flower {
     right: -50px;
@@ -2704,7 +2719,7 @@ em {
     line-height: 1.15;
   }
   .newsletter-section > p {
-    font-size: 9px;
+    font-size: 12px;
   }
   .newsletter-form {
     max-width: 100%;
@@ -2712,7 +2727,7 @@ em {
   }
   .service-strip {
     padding: 25px 5%;
-    font-size: 7px;
+    font-size: 10px;
     gap: 21px 12px;
   }
   .service-strip > span {
@@ -2734,13 +2749,13 @@ em {
     grid-column: 1/-1;
   }
   .footer-main p {
-    font-size: 10px;
+    font-size: 13px;
   }
   .footer-main > div > a:not(.brand) {
-    font-size: 10px;
+    font-size: 13px;
   }
   .footer-bottom {
-    font-size: 7px;
+    font-size: 10px;
     padding: 20px 0;
   }
   .footer-bottom > span:nth-child(2) {
@@ -2753,10 +2768,10 @@ em {
     font-size: 44px;
   }
   .page-heading .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
   }
   .page-heading p {
-    font-size: 10px;
+    font-size: 13px;
   }
   .page-content {
     padding: 0 5% 50px;
@@ -2788,7 +2803,7 @@ em {
     padding: 7px 10px;
     border: 1px solid var(--border);
     margin: 0;
-    font-size: 9px;
+    font-size: 12px;
   }
   .filter-group:first-child input {
     display: none;
@@ -2800,21 +2815,21 @@ em {
   }
   .filter-sidebar h3 {
     margin-bottom: 12px;
-    font-size: 10px;
+    font-size: 13px;
   }
   .filter-group label {
-    font-size: 9px;
+    font-size: 12px;
   }
   .filter-group > span {
-    font-size: 9px;
+    font-size: 12px;
   }
   .filter-sidebar > .text-link {
     align-self: end;
-    font-size: 9px;
+    font-size: 12px;
     justify-self: start;
   }
   .catalogue-toolbar > .field {
-    font-size: 10px;
+    font-size: 13px;
   }
   .shop-layout .product-grid {
     gap: 25px 13px;
@@ -2837,13 +2852,13 @@ em {
     font-size: 42px;
   }
   .product-info > p {
-    font-size: 11px;
+    font-size: 14px;
   }
   .detail-actions {
     flex-wrap: nowrap;
   }
   .detail-actions .button {
-    font-size: 11px;
+    font-size: 14px;
   }
   .detail-below {
     grid-template-columns: 1fr;
@@ -2861,7 +2876,7 @@ em {
     font-size: 17px;
   }
   .cart-item small {
-    font-size: 9px;
+    font-size: 12px;
   }
   .cart-drawer {
     padding: 28px 22px;
@@ -2876,10 +2891,10 @@ em {
     gap: 15px 12px;
   }
   .form-label {
-    font-size: 9px;
+    font-size: 12px;
   }
   .field {
-    font-size: 11px;
+    font-size: 14px;
     padding: 12px;
   }
   .order-confirmation h1 {
@@ -2906,7 +2921,7 @@ em {
   }
   .account-sidebar a,
   .account-sidebar button {
-    font-size: 10px;
+    font-size: 13px;
     padding: 10px;
   }
   .login-card {
@@ -2917,7 +2932,7 @@ em {
     gap: 3px;
   }
   .tracker-step {
-    font-size: 7px;
+    font-size: 10px;
   }
   .order-card {
     padding: 17px;
@@ -2926,7 +2941,7 @@ em {
     flex-wrap: wrap;
   }
   .order-card-footer {
-    font-size: 11px;
+    font-size: 14px;
   }
   .about-hero {
     grid-template-columns: 1fr;
@@ -2964,7 +2979,7 @@ em {
   .admin-heading .button {
     padding: 11px 14px;
     min-height: 40px;
-    font-size: 9px;
+    font-size: 12px;
     gap: 6px;
   }
   .dashboard-cards {
@@ -2977,7 +2992,7 @@ em {
     font-size: 30px;
   }
   .dashboard-card > span {
-    font-size: 9px;
+    font-size: 12px;
   }
   .admin-card {
     padding: 20px;
@@ -2986,13 +3001,185 @@ em {
     height: 200px;
   }
   .admin-heading p {
-    font-size: 10px;
+    font-size: 13px;
   }
   .admin-modal-form {
     gap: 12px;
   }
   .admin-toolbar {
     flex-wrap: wrap;
+  }
+}
+/* Rounded, tactile controls and softly framed photography. */
+.hero-actions {
+  flex-wrap: wrap;
+}
+.hero-actions .button {
+  font-size: 14px;
+}
+.hero-actions .text-link {
+  font-size: 13px;
+}
+.hero-copy .eyebrow,
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+}
+.hero-copy p {
+  font-size: 16px;
+}
+.hero-proof > div > span:last-child {
+  font-size: 12px;
+}
+.brand i {
+  font-size: 7px;
+}
+.desktop-nav {
+  gap: 20px;
+  font-size: 13px;
+}
+.category-nav > button {
+  font-size: 13px;
+}
+.category-card > span {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.product-category {
+  font-size: 11px;
+}
+.quick-add,
+.coupon-form button,
+.table-action {
+  border-radius: 999px;
+}
+.quick-add {
+  min-height: 40px;
+}
+.icon-button {
+  border-radius: 50%;
+  min-width: 36px;
+}
+.icon-button:hover {
+  background: var(--gold-light);
+  color: var(--gold-deep);
+}
+.quantity {
+  border-radius: 999px;
+  overflow: hidden;
+}
+.quantity button:hover {
+  background: var(--gold-light);
+}
+.testimonial-controls button:not(.dot) {
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+}
+.testimonial-controls button:not(.dot):hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+.editorial-image,
+.story-image {
+  overflow: hidden;
+  border-radius: 24px;
+}
+.editorial-image img,
+.story-image img,
+.gallery-main img {
+  transition: scale 1s var(--ease-luxe);
+}
+.editorial-image:hover img,
+.story-image:hover img,
+.gallery-main:hover img {
+  scale: 1.04;
+}
+.story-image img {
+  border-radius: 24px;
+}
+.gallery-main {
+  border-radius: 24px;
+  overflow: hidden;
+}
+.hero-copy {
+  background:
+    radial-gradient(ellipse at bottom left, var(--gold-light), transparent 80%), var(--gold-wash);
+}
+.categories-section {
+  background: var(--gold-wash);
+  margin-top: 35px;
+}
+.discovery-section {
+  scroll-margin-top: 115px;
+}
+.discovery-search {
+  color: var(--foreground);
+}
+.discovery-panel:focus-within {
+  box-shadow: 0 16px 50px color-mix(in oklab, var(--gold-deep) 25%, transparent);
+}
+.button:active {
+  transform: translateY(0) scale(0.97);
+}
+@media (max-width: 1100px) {
+  .desktop-nav {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .category-nav > button {
+    font-size: 12px;
+  }
+  .discovery-note {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .discovery-panel {
+    border-radius: 24px;
+    padding: 30px 18px;
+  }
+  .discovery-search {
+    border-radius: 24px;
+  }
+  .discovery-search input {
+    font-size: 16px;
+  }
+  .discovery-heading h2 {
+    font-size: 34px;
+  }
+  .discovery-suggestions {
+    font-size: 12px;
+  }
+  .section-title {
+    flex-wrap: wrap;
+  }
+  .section-title .text-link {
+    margin-top: 0;
+    font-size: 13px;
+  }
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hero-actions .button {
+    padding: 15px 20px;
+  }
+  .hero h1 {
+    font-size: clamp(47px, 12vw, 57px);
+  }
+  .hero-copy .eyebrow {
+    font-size: 10px;
+  }
+  .announcement {
+    font-size: 11px;
+  }
+  .brand i {
+    font-size: 6px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3016,6 +3203,13 @@ em {
   .discovery-chip:hover,
   .icon-button:hover {
     transform: none !important;
+  }
+  .category-card img,
+  .product-picture img,
+  .editorial-image img,
+  .story-image img,
+  .gallery-main img {
+    scale: 1 !important;
   }
   .button::before {
     display: none;

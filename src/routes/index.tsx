@@ -97,6 +97,9 @@ function Home() {
         <div className="hero-visual">
           <motion.img
             style={{ y }}
+            initial={{ scale: 1.08 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
             src={images.editorial}
             alt="A woman wearing gold and pearl JewelFlow jewellery in warm sunlight"
             fetchPriority="high"
@@ -169,6 +172,7 @@ function Home() {
           >
             <Search size={22} strokeWidth={1.5} aria-hidden="true" />
             <input
+              id="homepage-search"
               type="search"
               aria-label="Search jewellery"
               placeholder="Try pearl earrings, gold rings, necklaces…"
@@ -206,7 +210,15 @@ function Home() {
               <Reveal key={c}>
                 <Link className="category-card" to="/shop" search={{ category: c }}>
                   <div>
-                    <img src={p?.image} alt={c} loading="lazy" />
+                    <motion.img
+                      src={p?.image}
+                      alt={c}
+                      loading="lazy"
+                      initial={{ scale: 1.12 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.9, delay: i * 0.05 }}
+                    />
                   </div>
                   <h3>
                     {c} <ArrowUpRight size={15} />
@@ -242,10 +254,14 @@ function Home() {
       </section>
       <section className="editorial-section">
         <Reveal className="editorial-image">
-          <img
+          <motion.img
             src={images.stillLife}
             alt="Gold jewellery and pearls arranged on silk and travertine"
             loading="lazy"
+            initial={{ scale: 1.1 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2 }}
           />
           <span className="editorial-image-label">THE GOLDEN HOUR COLLECTION</span>
         </Reveal>
@@ -298,10 +314,14 @@ function Home() {
           </Link>
         </Reveal>
         <Reveal className="story-image">
-          <img
+          <motion.img
             src={images.editorial}
             alt="The personal beauty of gold and pearl jewellery"
             loading="lazy"
+            initial={{ scale: 1.1 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2 }}
           />
           <span>BEAUTY IS IN THE WAY YOU WEAR IT.</span>
         </Reveal>

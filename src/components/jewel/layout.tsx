@@ -130,7 +130,20 @@ export function Layout({ children }: { children: ReactNode }) {
             <button
               className="icon-button"
               aria-label="Search jewellery"
-              onClick={() => setSearch(true)}
+              onClick={() => {
+                if (path === "/") {
+                  const input = document.getElementById("homepage-search");
+                  input?.closest("section")?.scrollIntoView({
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                      ? "instant"
+                      : "smooth",
+                    block: "center",
+                  });
+                  input?.focus({ preventScroll: true });
+                } else {
+                  setSearch(true);
+                }
+              }}
             >
               <Search size={19} />
             </button>

@@ -76,7 +76,15 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
     >
       <div className="product-picture">
         <Link to="/product/$id" params={{ id: product.id }} aria-label={`View ${product.name}`}>
-          <img src={product.image} alt={product.name} loading="lazy" />
+          <motion.img
+            src={product.image}
+            alt={product.name}
+            loading="lazy"
+            initial={{ scale: 1.1 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, delay: (index % 4) * 0.07 }}
+          />
         </Link>
         {product.badge && (
           <span className={`product-badge ${product.badge === "New" ? "new" : ""}`}>
