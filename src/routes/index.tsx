@@ -51,19 +51,14 @@ function Home() {
   const current = quotes[quote] ?? quotes[0]!;
   return (
     <>
-      <section className="discovery-section homepage-top-search" aria-labelledby="discovery-title">
+      <section className="discovery-section homepage-top-search" aria-label="Homepage jewellery search">
         <motion.div
-          className="discovery-panel"
+          className="homepage-search-wrap"
           initial={{ y: 12 }}
           whileInView={{ y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="discovery-heading">
-            <h2 id="discovery-title">
-              Find your <em>golden moment.</em>
-            </h2>
-          </div>
           <form
             role="search"
             aria-label="Find jewellery"
@@ -86,15 +81,6 @@ function Home() {
               Find my favourite <ArrowRight size={17} />
             </button>
           </form>
-          <div className="discovery-suggestions">
-            <span>Or explore</span>
-            {["Earrings", "Necklaces", "Rings", "Jewellery Sets"].map((category) => (
-              <Link key={category} to="/shop" search={{ category }} className="discovery-chip">
-                {category}
-                <ArrowUpRight size={12} />
-              </Link>
-            ))}
-          </div>
         </motion.div>
       </section>
       <section className="hero" ref={ref}>
