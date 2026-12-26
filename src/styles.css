@@ -3121,11 +3121,41 @@ em {
   box-shadow: 0 16px 50px color-mix(in oklab, var(--gold-deep) 25%, transparent);
 }
 .homepage-top-search {
-  padding: 22px 4.7%;
+  padding: 4px 4.7% 18px;
 }
 .homepage-search-wrap {
-  max-width: 1000px;
+  max-width: 760px;
   margin-inline: auto;
+}
+.homepage-top-search .discovery-search {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 4px 5px 4px 16px;
+  border-radius: 8px;
+  border-color: color-mix(in oklab, var(--gold-deep) 45%, transparent);
+  background: transparent;
+}
+.homepage-top-search .discovery-search input {
+  min-height: 42px;
+}
+.homepage-top-search .discovery-search .button {
+  grid-column: auto;
+  min-height: 42px;
+  border-radius: 5px;
+  padding: 10px 18px;
+  box-shadow: none;
+}
+@media (max-width: 600px) {
+  .homepage-top-search .discovery-search {
+    gap: 8px;
+    padding-left: 12px;
+  }
+  .homepage-top-search .discovery-search .button {
+    padding: 10px 12px;
+  }
+  .homepage-top-search .discovery-search .button > svg {
+    display: none;
+  }
 }
 .button:active {
   transform: translateY(0) scale(0.97);

@@ -73,12 +73,12 @@ function Home() {
               id="homepage-search"
               type="search"
               aria-label="Search jewellery"
-              placeholder="Try pearl earrings, gold rings, necklaces…"
+              placeholder="Search jewellery…"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
             <button type="submit" className="button">
-              Find my favourite <ArrowRight size={17} />
+              Search <ArrowRight size={17} />
             </button>
           </form>
         </motion.div>
