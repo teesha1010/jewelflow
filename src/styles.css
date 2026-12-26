@@ -3120,6 +3120,24 @@ em {
 .discovery-panel:focus-within {
   box-shadow: 0 16px 50px color-mix(in oklab, var(--gold-deep) 25%, transparent);
 }
+.homepage-top-search {
+  padding: 22px 4.7%;
+}
+.homepage-top-search .discovery-panel {
+  max-width: 1000px;
+  margin-inline: auto;
+  padding: 20px clamp(16px, 3vw, 40px);
+}
+.homepage-top-search .discovery-heading {
+  margin-bottom: 14px;
+}
+.homepage-top-search .discovery-heading h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin: 0;
+}
+.homepage-top-search .discovery-suggestions {
+  margin-top: 12px;
+}
 .button:active {
   transform: translateY(0) scale(0.97);
 }
